@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 5, "pages": 5, "faces": 16, "input_faces": 16, "glue_edges": 13, "size_mm": [157.9, 142.1, 150.0], "paper": "A4", "search": {"candidates": 300, "seconds": 4.34}}, "warnings": [], "name": "House"}

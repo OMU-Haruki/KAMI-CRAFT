@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 3, "faces": 80, "input_faces": 80, "glue_edges": 43, "size_mm": [150.0, 150.0, 150.0], "paper": "A4", "search": {"candidates": 66, "seconds": 10.06}}, "warnings": [], "name": "Polyhedral ball"}

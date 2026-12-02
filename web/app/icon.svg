@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+  <title>KAMI-CRAFT icon – folded cube</title>
+  <style>@media (prefers-color-scheme: dark) { .ink { stroke: #f4f1ee; } }</style>
+  <g class="ink" fill="none" stroke="#111111" stroke-width="3.6" stroke-linejoin="miter">
+    <path d="M50.00 12.00 L86.37 33.00 L86.37 75.00 L50.00 96.00 L13.63 75.00 L13.63 33.00 Z M13.63 33.00 L50.00 54.00 L86.37 33.00 M50.00 54.00 L50.00 96.00"/>
+  </g>
+  <g fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#D9443B" d="M13.63 33.00 L13.63 75.00 M50.00 54.00 L13.63 54.00 L50.00 96.00"/>
+    <path stroke="#5FA3EE" d="M50.00 96.00 L68.19 43.50 L86.37 75.00 M57.27 75.00 L79.10 62.40"/>
+  </g>
+</svg>

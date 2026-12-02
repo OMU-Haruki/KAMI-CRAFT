@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 3, "faces": 48, "input_faces": 96, "glue_edges": 4, "size_mm": [166.7, 166.7, 150.0], "paper": "A4", "search": {"candidates": 212, "seconds": 10.03}}, "warnings": [{"code": "simplified", "from": 96, "to": 48, "even": true}], "name": "Cone"}

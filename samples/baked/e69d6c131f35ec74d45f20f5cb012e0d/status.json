@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 4, "pages": 2, "faces": 48, "input_faces": 288, "glue_edges": 19, "size_mm": [160.0, 160.0, 80.0], "paper": "A4", "search": {"candidates": 38, "seconds": 10.02}}, "warnings": [{"code": "simplified", "from": 288, "to": 48, "even": true}], "name": "Hemisphere"}

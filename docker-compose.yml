@@ -1,0 +1,28 @@
+# One command to run the whole app locally:  docker compose up --build
+# Then open http://localhost:3000
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      KAMICRAFT_DATA: /data/jobs
+      KAMICRAFT_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      - kamicraft-data:/data
+
+  web:
+    build:
+      context: web
+      args:
+        # the URL the *browser* uses to reach the API
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  kamicraft-data:

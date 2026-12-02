@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 4, "pages": 3, "faces": 30, "input_faces": 30, "glue_edges": 19, "size_mm": [133.3, 150.0, 140.0], "paper": "A4", "search": {"candidates": 300, "seconds": 8.21}}, "warnings": [], "name": "Shortcake"}

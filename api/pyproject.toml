@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kamicraft-api"
+version = "0.1.0"
+description = "KAMI-CRAFT web API (FastAPI) wrapping the unfolding engine"
+requires-python = ">=3.10"
+dependencies = [
+  "kamicraft",
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+include = ["kamicraft_api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

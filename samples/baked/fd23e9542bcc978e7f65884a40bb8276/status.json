@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 5, "pages": 5, "faces": 6, "input_faces": 6, "glue_edges": 8, "size_mm": [159.1, 159.1, 150.0], "paper": "A4", "search": {"candidates": 300, "seconds": 2.04}}, "warnings": [], "name": "Square pyramid"}

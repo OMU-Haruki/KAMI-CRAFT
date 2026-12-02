@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 5, "pages": 4, "faces": 192, "input_faces": 192, "glue_edges": 9, "size_mm": [157.1, 157.1, 110.0], "paper": "A4", "search": {"candidates": 23, "seconds": 10.12}}, "warnings": [], "name": "円柱"}
