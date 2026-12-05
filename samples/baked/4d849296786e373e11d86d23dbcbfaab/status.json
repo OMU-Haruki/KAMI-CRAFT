@@ -1,1 +1,0 @@
-{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 9, "pages": 2, "faces": 116, "input_faces": 116, "glue_edges": 67, "size_mm": [90.5, 38.8, 150.0], "paper": "A4", "search": {"candidates": 80, "seconds": 10.02}}, "warnings": [], "name": "Robot"}

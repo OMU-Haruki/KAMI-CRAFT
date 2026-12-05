@@ -52,6 +52,8 @@ CACHED = samplecache.Store(Path(os.environ.get("KAMICRAFT_SAMPLE_CACHE", DATA.pa
 _sample_bases: dict[str, Mesh] = {}  # parsed samples; separate from uploads, so uploads never push them out
 _sample_lock = threading.Lock()
 _sample_running: set[str] = set()
+_sample_list: list[dict] = []  # the answer of GET /api/samples once known
+SAMPLE_INDEX = "index.json"  # that answer, written ahead of time by prepare.py
 _base_cache: dict[str, Mesh] = {}  # parsed models kept in memory (the .pkl on disk is the backup)
 BASE_CACHE_MAX = 8
 
@@ -189,7 +191,22 @@ def health():
 
 @app.get("/api/samples")
 def list_samples():
-    """The samples in groups, in the order the website shows them."""
+    """The samples in groups, in the order the website shows them. Read from the prepared index
+    when there is one, so a small server does not have to parse every sample first."""
+    if not _sample_list:
+        _sample_list.extend(_read_sample_index() or build_sample_list())
+    return _sample_list
+
+
+def _read_sample_index() -> list[dict] | None:
+    try:
+        data = json.loads((SAMPLES / SAMPLE_INDEX).read_text(encoding="utf-8"))
+        return data["groups"] if data["engine"] == ENGINE_VERSION else None
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def build_sample_list() -> list[dict]:
     out = []
     for cid, names in CATEGORIES:
         items = []

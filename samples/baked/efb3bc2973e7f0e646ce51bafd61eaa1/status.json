@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 5, "pages": 2, "faces": 60, "input_faces": 60, "glue_edges": 35, "size_mm": [155.1, 27.0, 110.0], "paper": "A4", "search": {"candidates": 300, "seconds": 5.48}}, "warnings": [], "name": "鳥居"}

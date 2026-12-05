@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 2, "pages": 2, "faces": 4, "input_faces": 4, "glue_edges": 4, "size_mm": [153.8, 153.8, 130.0], "paper": "A4", "search": {"candidates": 300, "seconds": 0.68}}, "warnings": [], "name": "正四面体"}

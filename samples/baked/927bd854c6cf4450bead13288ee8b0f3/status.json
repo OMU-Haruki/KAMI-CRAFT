@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 9, "pages": 9, "faces": 48, "input_faces": 192, "glue_edges": 32, "size_mm": [300.0, 300.0, 150.0], "paper": "A4", "search": {"candidates": 300, "seconds": 7.56}}, "warnings": [{"code": "simplified", "from": 192, "to": 48, "even": true}], "name": "Truncated cone"}

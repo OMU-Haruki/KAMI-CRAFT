@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 7, "pages": 2, "faces": 112, "input_faces": 112, "glue_edges": 62, "size_mm": [142.8, 71.4, 70.0], "paper": "A4", "search": {"candidates": 161, "seconds": 10.03}}, "warnings": [{"code": "overlap_trimmed", "count": 4}], "name": "車"}

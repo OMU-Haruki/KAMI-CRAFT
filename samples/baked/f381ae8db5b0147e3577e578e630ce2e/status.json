@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 4, "pages": 3, "faces": 24, "input_faces": 24, "glue_edges": 14, "size_mm": [150.0, 129.9, 150.0], "paper": "A4", "search": {"candidates": 300, "seconds": 3.67}}, "warnings": [], "name": "Hexagonal prism"}

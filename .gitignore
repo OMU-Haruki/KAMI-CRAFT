@@ -7,6 +7,7 @@ __pycache__/
 
 # Runtime data (uploaded models, generated PDFs)
 .data/
+samples/index.json
 
 # Node / Next.js
 node_modules/

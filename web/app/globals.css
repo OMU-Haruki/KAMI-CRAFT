@@ -229,6 +229,11 @@ main.wrap {
 .hint.center {
   text-align: center;
 }
+.server-note {
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--muted);
+}
 .samples h3 {
   margin-top: 20px;
 }

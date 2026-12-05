@@ -5,12 +5,13 @@ WORKDIR /app
 
 COPY engine /app/engine
 COPY api /app/api
-RUN pip install /app/engine /app/api
+RUN pip install -c /app/api/constraints.txt /app/engine /app/api
 
-# samples are generated on first start if this folder is empty
+# the samples and their prepared results (samples/baked); the one-time sample work happens now
 COPY samples /app/samples
 ENV KAMICRAFT_SAMPLES=/app/samples KAMICRAFT_DATA=/data/jobs
-RUN mkdir -p /data/jobs
+RUN mkdir -p /data/jobs && python -m kamicraft_api.prepare
 
 EXPOSE 8000
-CMD ["uvicorn", "kamicraft_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# hosts such as Render say which port to listen on through PORT
+CMD ["sh", "-c", "exec uvicorn kamicraft_api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

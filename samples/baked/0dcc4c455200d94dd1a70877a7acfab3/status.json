@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 3, "faces": 36, "input_faces": 36, "glue_edges": 21, "size_mm": [148.3, 141.1, 120.0], "paper": "A4", "search": {"candidates": 300, "seconds": 7.26}}, "warnings": [], "name": "Dodecahedron"}

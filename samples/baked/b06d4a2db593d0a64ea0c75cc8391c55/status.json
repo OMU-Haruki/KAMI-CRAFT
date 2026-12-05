@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 6, "pages": 6, "faces": 12, "input_faces": 12, "glue_edges": 12, "size_mm": [150.0, 150.0, 150.0], "paper": "A4", "search": {"candidates": 300, "seconds": 2.12}}, "warnings": [], "name": "Dice"}

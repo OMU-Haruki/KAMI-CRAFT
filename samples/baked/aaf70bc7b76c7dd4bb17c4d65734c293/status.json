@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 6, "pages": 3, "faces": 110, "input_faces": 110, "glue_edges": 61, "size_mm": [80.6, 69.8, 150.0], "paper": "A4", "search": {"candidates": 296, "seconds": 10.01}}, "warnings": [], "name": "Lighthouse"}

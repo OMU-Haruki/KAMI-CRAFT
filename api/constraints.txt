@@ -1,0 +1,15 @@
+# versions the tests ran with; the server image installs the same ones
+fast_simplification==0.2.0
+fastapi==0.165.0
+manifold3d==3.5.5
+networkx==3.7
+numpy==2.5.5
+pillow==13.0.0
+pydantic==2.14.4
+python-multipart==0.0.34
+reportlab==5.1.3
+scipy==1.18.1
+shapely==2.2.0
+starlette==1.10.0
+trimesh==5.1.1
+uvicorn==0.54.0

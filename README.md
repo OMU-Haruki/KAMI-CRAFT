@@ -47,7 +47,7 @@ Docker の場合 (1コマンド):
 docker compose up --build                          # http://localhost:3000
 ```
 
-> Docker 構成はまだ実機で検証していません (開発環境で Docker が停止していたため)。
+> サーバー側のイメージ (`api/Dockerfile`) は検証済みです。Web 側のイメージと `docker compose` はまだ検証していません。
 
 ### コマンドラインだけで使う
 
@@ -76,6 +76,13 @@ docker compose up --build                          # http://localhost:3000
 ```bash
 .venv/Scripts/python scripts/make_guide_fixture.py
 ```
+
+## 公開 / Hosting (Render, free)
+
+`render.yaml` が2つのサービスを定義しています: Web サイト (静的サイト `kami-craft-web`) と API (`kami-craft-api`)。
+Render のダッシュボードで **New → Blueprint** からこのリポジトリを選びます。名前が使用済みでアドレスが変わった場合は、
+`render.yaml` の2つの URL を直して push してください。無料の API は15分使われないと休止し、次のアクセスで約1分かけて
+起動します。エンジン (`engine/kamicraft`) を変更したら `scripts/bake_samples.py` を実行してから push します。
 
 ## 構成 / Layout
 

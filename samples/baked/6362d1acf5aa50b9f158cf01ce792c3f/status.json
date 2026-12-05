@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 15, "pages": 3, "faces": 288, "input_faces": 288, "glue_edges": 75, "size_mm": [160.0, 160.0, 80.0], "paper": "A4", "search": {"candidates": 7, "seconds": 11.55}}, "warnings": [], "name": "半球"}

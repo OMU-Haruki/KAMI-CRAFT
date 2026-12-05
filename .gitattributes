@@ -1,0 +1,5 @@
+# never rewrite line endings inside these
+*.pdf binary
+*.glb binary
+*.png binary
+*.ico binary

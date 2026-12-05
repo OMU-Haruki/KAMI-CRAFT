@@ -245,3 +245,36 @@ def test_whole_samples_keep_every_face_at_every_level():
 
     assert {faces_for_level(116, lv, True) for lv in LEVELS} == {116}
     assert faces_for_level(5000, "easy", True) == 2000 and faces_for_level(8, "easy", True) == 12
+
+
+def test_engine_version_ignores_line_endings(tmp_path, monkeypatch):
+    """Results are prepared on Windows and looked up on Linux, where git gives other line endings."""
+    import kamicraft
+    from kamicraft_api import samplecache
+
+    versions = []
+    for ending in (b"\n", b"\r\n"):
+        d = tmp_path / str(len(ending))
+        d.mkdir()
+        (d / "__init__.py").write_bytes(b"a = 1" + ending + b"b = 2" + ending)
+        monkeypatch.setattr(kamicraft, "__file__", str(d / "__init__.py"))
+        versions.append(samplecache.engine_version())
+    assert versions[0] == versions[1]
+
+
+def test_prepared_sample_list_is_used_without_parsing_samples(tmp_path, monkeypatch):
+    monkeypatch.setenv("KAMICRAFT_DATA", str(tmp_path / "jobs"))
+    monkeypatch.setenv("KAMICRAFT_SAMPLES", str(tmp_path / "samples"))
+    import importlib
+
+    import kamicraft_api.main as main
+    from kamicraft_api import prepare
+
+    importlib.reload(main)
+    importlib.reload(prepare)
+    prepare.prepare()
+    importlib.reload(main)  # a server that starts after the image was built
+    with TestClient(main.app) as c:
+        groups = c.get("/api/samples").json()
+    assert sum(len(g["samples"]) for g in groups) == len(main.CATALOG)
+    assert not main._sample_bases

@@ -35,11 +35,12 @@ SHAPE_DIR = "shapes"
 
 
 def engine_version() -> str:
-    """Hash of the engine's source: results made by other code never match."""
+    """Hash of the engine's source: results made by other code never match. Line endings are
+    ignored, so results prepared on Windows are found by a Linux server (git changes them)."""
     h = hashlib.sha256()
     for p in sorted(Path(kamicraft.__file__).parent.glob("*.py")):
         h.update(p.name.encode())
-        h.update(p.read_bytes())
+        h.update(p.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:12]
 
 

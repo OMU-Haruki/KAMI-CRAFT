@@ -5,6 +5,8 @@ export const dict = {
     appName: "KAMI-CRAFT",
     tagline: "ペーパークラフト作成ツール",
     limitMb: (n: number) => `上限 ${n}MB`,
+    serverWaking: "サーバーを起動しています。1分ほどお待ちください…",
+    serverDown: "サーバーに接続できません。しばらくしてから、ページを読み込み直してください。",
     catch: "想像を超える創造を",
     heroTitle: "3Dモデルが、紙の工作になる。",
     heroText:
@@ -135,6 +137,8 @@ export const dict = {
     appName: "KAMI-CRAFT",
     tagline: "Papercraft creation tool",
     limitMb: (n: number) => `Limit ${n} MB`,
+    serverWaking: "Starting the server. This takes about a minute…",
+    serverDown: "The server cannot be reached. Please reload the page in a little while.",
     catch: "Creation beyond imagination",
     heroTitle: "Turn any 3D model into paper.",
     heroText:

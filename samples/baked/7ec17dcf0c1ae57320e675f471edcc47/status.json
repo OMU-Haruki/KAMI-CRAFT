@@ -1,1 +1,0 @@
-{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 4, "pages": 4, "faces": 8, "input_faces": 8, "glue_edges": 8, "size_mm": [150.3, 150.3, 110.0], "paper": "A4", "search": {"candidates": 300, "seconds": 2.5}}, "warnings": [], "name": "Octahedron"}

@@ -1,0 +1,39 @@
+# Hosting on Render's free plan: the website as a static site, the engine as a web service.
+# Dashboard -> New -> Blueprint -> this repository. If Render gives either service another
+# address than the one below (the name was taken), change the two URLs here and push.
+services:
+  - type: web
+    name: kami-craft-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      # the website that may call this server (no slash at the end)
+      - key: KAMICRAFT_CORS_ORIGINS
+        value: https://kami-craft-web.onrender.com
+      # 512 MB of memory and very little CPU: one job at a time, smaller uploads, more time
+      - key: KAMICRAFT_MAX_PARALLEL
+        value: "1"
+      - key: KAMICRAFT_MAX_UPLOAD_MB
+        value: "20"
+      - key: KAMICRAFT_JOB_TIMEOUT
+        value: "600"
+      - key: KAMICRAFT_SAMPLE_CACHE_MB
+        value: "100"
+
+  - type: web
+    name: kami-craft-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: STATIC_EXPORT
+        value: "1"
+      - key: NEXT_PUBLIC_API_URL
+        value: https://kami-craft-api.onrender.com
+      - key: NODE_VERSION
+        value: "24"

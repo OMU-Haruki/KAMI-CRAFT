@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 4, "pages": 4, "faces": 64, "input_faces": 192, "glue_edges": 34, "size_mm": [157.1, 157.1, 110.0], "paper": "A4", "search": {"candidates": 244, "seconds": 10.02}}, "warnings": [{"code": "simplified", "from": 192, "to": 64, "even": true}], "name": "Cylinder"}

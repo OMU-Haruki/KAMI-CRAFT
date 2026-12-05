@@ -1,1 +1,0 @@
-{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 10, "pages": 10, "faces": 192, "input_faces": 192, "glue_edges": 22, "size_mm": [300.0, 300.0, 150.0], "paper": "A4", "search": {"candidates": 29, "seconds": 10.13}}, "warnings": [], "name": "円すい台"}

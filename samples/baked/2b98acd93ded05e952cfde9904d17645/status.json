@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 3, "faces": 8, "input_faces": 8, "glue_edges": 7, "size_mm": [147.4, 147.4, 100.0], "paper": "A4", "search": {"candidates": 300, "seconds": 1.25}}, "warnings": [], "name": "Tent"}

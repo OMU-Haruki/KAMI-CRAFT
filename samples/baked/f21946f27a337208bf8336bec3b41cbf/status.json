@@ -1,0 +1,1 @@
+{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 2, "faces": 36, "input_faces": 36, "glue_edges": 21, "size_mm": [142.4, 44.7, 60.0], "paper": "A4", "search": {"candidates": 164, "seconds": 10.05}}, "warnings": [], "name": "Train"}

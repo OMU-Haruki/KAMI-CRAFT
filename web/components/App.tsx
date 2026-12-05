@@ -51,6 +51,7 @@ export default function App() {
   }, [lang]);
 
   const [samples, setSamples] = useState<SampleGroup[]>([]);
+  const [server, setServer] = useState<"ok" | "waking" | "down">("ok");
   const [choice, setChoice] = useState<Choice | null>(null);
   const [dragging, setDragging] = useState(false);
   const [model, setModel] = useState<ModelInfo | null>(null);
@@ -84,13 +85,31 @@ export default function App() {
   const resultRef = useRef<HTMLElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
+  // A free server sleeps when nobody uses it and takes about a minute to wake: say so, keep asking.
   useEffect(() => {
-    listSamples()
-      .then(setSamples)
-      .catch(() => {
-        /* the API may simply not be running yet; uploading will report it */
-      });
+    let stopped = false;
+    const slow = setTimeout(() => setServer("waking"), 3000);
+    const load = async () => {
+      for (const until = Date.now() + 180_000; !stopped; ) {
+        try {
+          const groups = await listSamples();
+          if (stopped) return;
+          clearTimeout(slow);
+          setSamples(groups);
+          setServer("ok");
+          return;
+        } catch {
+          if (Date.now() > until) break;
+          if (!stopped) setServer("waking");
+          await new Promise((r) => setTimeout(r, 4000));
+        }
+      }
+      if (!stopped) setServer("down");
+    };
+    void load();
     return () => {
+      stopped = true;
+      clearTimeout(slow);
       cancel.current = true;
     };
   }, []);
@@ -329,6 +348,11 @@ export default function App() {
                     onChange={(e) => e.target.files && pickFiles(e.target.files)}
                   />
                 </div>
+                {server !== "ok" && (
+                  <p className="server-note" role="status">
+                    {server === "waking" ? t.serverWaking : t.serverDown}
+                  </p>
+                )}
                 {samples.length > 0 && (
                   <div className="samples">
                     <h3>{t.samples}</h3>

@@ -1,1 +1,0 @@
-{"status": "done", "stage": "done", "progress": 1.0, "stats": {"pieces": 3, "pages": 3, "faces": 32, "input_faces": 36, "glue_edges": 19, "size_mm": [148.3, 141.1, 120.0], "paper": "A4", "search": {"candidates": 272, "seconds": 10.0}}, "warnings": [{"code": "simplified", "from": 36, "to": 32}], "name": "正十二面体"}

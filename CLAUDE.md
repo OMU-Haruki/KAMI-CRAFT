@@ -70,7 +70,11 @@ settings) -> `POST /api/jobs` with `model_id` -> poll `/api/jobs/{id}` -> `/prev
   (CORS), not through Next rewrites (rewrites buffer uploads at 10 MB).
 - Windows: `os.replace` on status.json can raise PermissionError while the API reads it; `write_status` retries.
 - Samples are built Z-up and rotated to Y-up (glTF) on export; `up_axis=auto` assumes Y for glb/gltf, Z otherwise.
-- Not verified: the Docker setup (daemon was not running when it was written).
+- Hosting: Render free plan from `render.yaml` (static site + Docker API, 512 MB / 0.1 CPU). The API image runs
+  `python -m kamicraft_api.prepare` at build time (sample files + `samples/index.json`, so no visitor waits for it) and
+  installs the versions in `api/constraints.txt`. `engine_version()` ignores line endings (baked on Windows, served on Linux).
+  `STATIC_EXPORT=1` makes `next build` write `web/out`. Verified: the API image under those limits. Not verified: the web
+  image / docker compose.
 - The Browser pane's screenshots go blank while a large WebGL canvas is on screen (software GL). To inspect a canvas, post
   `canvas.toDataURL()` to a throwaway local receiver and read the PNG; the app itself is fine (~30 fps).
 - `?capture=1` on the site keeps the WebGL buffer so `canvas.toDataURL()` works; the pane must be *shown* (`show_pane`
